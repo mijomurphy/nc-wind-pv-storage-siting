@@ -4,7 +4,7 @@
 % turbines), the substation, transmission lines of 115 kV and above, and nearby protected land.
 % Run after run_all (uses results\final_site.mat and the cached GIS layers). About 1 minute.
 clc; close all;
-try; s_ = settings; s_.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light'; catch; end
+try, s_ = settings; s_.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light'; catch, end
 S = load(fullfile('results', 'final_site.mat')); site = S.site; P = S.params;
 pvMWac = 30; acresPerMWac = 6.5;                         % recommended PV size (Part D) and tracker land use
 pvKm2 = pvMWac*acresPerMWac*0.0040469;                   % acres -> km2
@@ -98,6 +98,6 @@ legend(hl, {'buildable land (after all exclusions and setbacks)', sprintf('PV pl
     sprintf('V150-4.2 turbine (%d)', nTurb), 'project substation', 'transmission line >= 115 kV', 'protected land (PAD-US)'}, 'Location', 'northeastoutside');
 title(sprintf('Site plan: %s, %.4f N, %.4f W', site.county, site.lat, -site.lon));
 if ~exist('results_analysis', 'dir'); mkdir('results_analysis'); end
-try; exportgraphics(f, fullfile('results_analysis', 'F_site_plan.png'), 'Resolution', 200); catch; print(f, fullfile('results_analysis', 'F_site_plan.png'), '-dpng', '-r200'); end
+try, exportgraphics(f, fullfile('results_analysis', 'F_site_plan.png'), 'Resolution', 200); catch, print(f, fullfile('results_analysis', 'F_site_plan.png'), '-dpng', '-r200'); end
 fprintf('Saved results_analysis\\F_site_plan.png  (PV: %.2f km2 needed, %.2f km2 placed; substation %.4f N %.4f W, %.2f km from the line)\n', ...
     pvKm2, nPV*cellKm2, sub(2), -sub(1), dBest);

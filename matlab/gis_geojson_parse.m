@@ -36,11 +36,7 @@ end
 if ~isnumeric(c) || isempty(c); return; end
 sz = size(c);
 if numel(sz) == 2 && sz(2) == 2
-    if sz(1) == 1 && numel(c) == 2      % a single point [x y]
-        R = {c};
-    else
-        R = {c};
-    end
+    R = {c};                            % an Nx2 list (or a single point [x y])
 elseif numel(sz) == 2 && sz(1) == 2 && sz(2) ~= 2
     R = {c.'};
 elseif sz(end) == 2

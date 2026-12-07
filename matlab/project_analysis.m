@@ -7,10 +7,10 @@
 
 clc; close all;
 % figures in light theme (newer MATLAB defaults to the desktop's dark theme, which makes labels pale in saved PNGs)
-try; s_ = settings; s_.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light'; catch; end
-try; set(groot, 'defaultFigureColor', 'w', 'defaultAxesColor', 'w', 'defaultAxesXColor', 'k', 'defaultAxesYColor', 'k', ...
+try, s_ = settings; s_.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light'; catch, end
+try, set(groot, 'defaultFigureColor', 'w', 'defaultAxesColor', 'w', 'defaultAxesXColor', 'k', 'defaultAxesYColor', 'k', ...
     'defaultAxesZColor', 'k', 'defaultTextColor', 'k', 'defaultLegendTextColor', 'k', 'defaultLegendColor', 'w', ...
-    'defaultColorbarColor', 'k', 'defaultAxesGridColor', [0.15 0.15 0.15]); catch; end
+    'defaultColorbarColor', 'k', 'defaultAxesGridColor', [0.15 0.15 0.15]); catch, end
 
 %% ======================= SETTINGS =======================
 if exist('my_keys.m', 'file'); my_keys; end          % keys are read from my_keys.m
@@ -65,7 +65,7 @@ pf = polyfit(log(H), log(Um), 1); alpha = pf(1);
 [Pt, vh, rho] = wind_turbine_power(W, P.hub, P.curve);
 nll = @(p) -sum(log(max(realmin, (p(1)/p(2))*(vh/p(2)).^(p(1)-1).*exp(-(vh/p(2)).^p(1)))));
 kc = fminsearch(@(p) nll(abs(p)), [2 mean(vh)/0.886]); kc = abs(kc);
-if mean(vh) >= 10; iec = 'I'; elseif mean(vh) >= 8.5; iec = 'II'; else; iec = 'III'; end
+if mean(vh) >= 10; iec = 'I'; elseif mean(vh) >= 8.5; iec = 'II'; else, iec = 'III'; end
 say('Mean speed by height (m/s): %s\n', sprintf('%dm %.2f  ', [H; Um]));
 say('Shear exponent (power law fit 80-200 m): %.3f\n', alpha);
 say('Hub %d m: mean %.2f m/s, Weibull k = %.2f, c = %.2f m/s (MLE), mean air density %.3f kg/m3\n', ...
@@ -113,11 +113,11 @@ N = NH(j0); farmMW = N*P.ratedMW;
 % turbine comparison with the midterm turbine (Vestas V112-3.3), if its manufacturer
 % power curve is supplied as turbine_V112_3300.csv (two columns: m/s, kW; no header)
 if exist(fullfile(pwd, 'turbine_V112_3300.csv'), 'file')
-    c112 = csvread(fullfile(pwd, 'turbine_V112_3300.csv'));
+    c112 = readmatrix(fullfile(pwd, 'turbine_V112_3300.csv'));
     say('\nTurbine comparison at %d m hub (same wind data, same 10%% losses):\n', P.hub);
     for tq = 1:2
         if tq == 1; cv = P.curve; rt = P.ratedMW; nm = 'V150-4.2 (IEC IIIB, 150 m rotor)';
-        else; cv = c112; rt = max(c112(:,2))/1000; nm = 'V112-3.3 (IEC IIA / S, 112 m rotor)'; end
+        else, cv = c112; rt = max(c112(:,2))/1000; nm = 'V112-3.3 (IEC IIA / S, 112 m rotor)'; end
         pq = wind_turbine_power(W, P.hub, cv); cq = mean(pq)/1000/rt*(1 - P.lossWind);
         nq = ceil(P.annualLoad/(cq*rt*8760));
         say('  %-36s net CF %.1f%%, %2d turbines = %.1f MW, capital $%.0f M\n', nm, 100*cq, nq, nq*rt, nq*rt*1000*C.wind_perkW/1e6);
@@ -198,11 +198,11 @@ say('Monthly deficit (MWh): %s\n', sprintf('%.0f ', monthDef));
 say('DECISION A: wind alone cannot run the data center off-grid: it meets %.0f%% of the load hour by hour. ', 100*selfUse/P.annualLoad);
 say('The shortfalls are multi-day calm spells (up to %.1f days), not just nightly dips.\n', runMax/24);
 f = figure('Color', 'w', 'Position', [50 50 1200 650]);
-wk = {datenum(P.year,1,8), datenum(P.year,7,8)}; ttl = {'Winter week', 'Summer week'};
+wk = {datenum(P.year,1,8), datenum(P.year,7,8)}; %#ok<DATNM> % serial dates match the time axis ttl = {'Winter week', 'Summer week'};
 for k = 1:2
     subplot(2,1,k); m = tL >= wk{k} & tL < wk{k} + 7;
     area(tL(m), wind(m), 'FaceColor', [0.5 0.7 1]); hold on; plot(tL(m), L(m), 'r', 'LineWidth', 1.5);
-    datetick('x', 'ddd dd mmm', 'keeplimits'); ylabel('MW'); grid on; title(ttl{k}); legend('wind', 'load');
+    datetick('x', 'ddd dd mmm', 'keeplimits'); ylabel('MW'); grid on; title(ttl{k}); legend('wind', 'load'); %#ok<DATIC>
 end
 saveas(f, fullfile(P.out, 'A_weeks.png'));
 f = figure('Color', 'w', 'Position', [50 50 1200 380]);
@@ -313,7 +313,7 @@ if any(gh)
 end
 f = figure('Color', 'w', 'Position', [50 50 1200 420]);
 plot(tL, rR.soc/max(rec.E,1)*100, 'b'); hold on; plot(tL(gh), zeros(sum(gh),1), 'r.', 'MarkerSize', 10);
-datetick('x', 'mmm'); ylabel('Battery state of charge (%)'); grid on; title('Recommended design: state of charge, grid hours in red');
+datetick('x', 'mmm'); ylabel('Battery state of charge (%)'); grid on; title('Recommended design: state of charge, grid hours in red'); %#ok<DATIC>
 saveas(f, fullfile(P.out, 'D_soc_year.png'));
 
 %% ======================= FINAL PART E: ECONOMICS =======================
@@ -357,7 +357,7 @@ end
 [~, iWorst] = max(run_energy(isDef, def));
 rs = run_starts(isDef);
 say('Worst calm spell starts %s (local) and lasts %d h: this single event sets the storage size at the top of the curve\n', ...
-    datestr(tL(rs(iWorst))), runMax);
+    datestr(tL(rs(iWorst))), runMax); %#ok<DATST>
 
 % robustness: the recommended (>=99%) and the 100% designs in every year 2007-2014
 say('\nDesigns re-run with each year of wind and solar data (same year for both):\n');
@@ -377,7 +377,7 @@ end
 vars_ = whos; keep_ = {};
 for k_ = 1:numel(vars_)   % numbers, text and structs only: no figure handles (keeps the file small)
     if ~any(strcmp(vars_(k_).class, {'matlab.ui.Figure', 'matlab.graphics.axis.Axes', 'function_handle'})) && ~isa(eval(vars_(k_).name), 'handle')
-        keep_{end+1} = vars_(k_).name; %#ok<AGROW>
+        keep_{end+1} = vars_(k_).name; %#ok<SAGROW>
     end
 end
 save(fullfile(P.out, 'analysis.mat'), keep_{:});

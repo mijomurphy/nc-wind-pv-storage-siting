@@ -5,7 +5,7 @@
 % Comparison: wetlands only, no buffer (results_wetland0/; its analysis in results_wetland0_analysis/).
 diary('run_all_log.txt'); diary on;
 t0 = tic;
-fprintf('Started %s\n', datestr(now));
+fprintf('Started %s\n', char(datetime('now')));
 site_selection;
 fprintf('\nDesign site selection finished after %.1f min\n', toc(t0)/60);
 if siteFound
@@ -13,9 +13,9 @@ if siteFound
 else
     fprintf('\nNo viable site with the 305 m wetland buffer; skipping its analysis.\n');
 end
-fprintf('\nDesign case done after %.1f min (%s)\n', toc(t0)/60, datestr(now));
+fprintf('\nDesign case done after %.1f min (%s)\n', toc(t0)/60, char(datetime('now')));
 % comparison: wetlands excluded with no buffer (re-uses all cached downloads)
-OVERRIDE = struct('wetland_m', 0, 'outDir', 'results_wetland0');
+OVERRIDE = struct('wetland_m', 0, 'outDir', 'results_wetland0'); %#ok<NASGU> % read inside site_selection
 site_selection;
 clear OVERRIDE
 if siteFound && ~exist(fullfile('results', 'final_site.mat'), 'file')
@@ -25,5 +25,5 @@ if siteFound && ~exist(fullfile('results', 'final_site.mat'), 'file')
     movefile('results_analysis', 'results_wetland0_analysis');
     delete(fullfile('results', 'final_site.mat'));
 end
-fprintf('\nAll done after %.1f min (%s)\n', toc(t0)/60, datestr(now));
+fprintf('\nAll done after %.1f min (%s)\n', toc(t0)/60, char(datetime('now')));
 diary off;

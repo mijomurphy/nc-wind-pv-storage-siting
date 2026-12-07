@@ -31,5 +31,5 @@ end
 
 function s = scale01(x)
 r = max(x) - min(x);
-if r <= 0; s = ones(size(x)); else; s = (x - min(x)) / r; end
+if r <= 0; s = ones(size(x)); else, s = (x - min(x)) / r; end
 end

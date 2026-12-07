@@ -3,7 +3,7 @@ function note_gap(msg)
 %so the report can state exactly what was not applied and where.
 d = fullfile(pwd, 'results'); if ~exist(d, 'dir'); mkdir(d); end
 fid = fopen(fullfile(d, 'data_gaps.txt'), 'a');
-fprintf(fid, '%s  %s\n', datestr(now, 'yyyy-mm-dd HH:MM'), msg);
+fprintf(fid, '%s  %s\n', char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm')), msg);
 fclose(fid);
 warning('%s', msg);
 end

@@ -41,7 +41,7 @@ end
 cosAOI = max(cosAOI, 0);
 cosAOI(zen >= 90) = 0;
 
-doy  = floor(S.dn - datenum(year(S.dn(1)), 1, 0));
+doy  = floor(S.dn - datenum(year(S.dn(1)), 1, 0)); %#ok<DATNM> % S.dn is a serial date
 dniE = 1361 * (1 + 0.033*cosd(360*doy/365));          % extraterrestrial DNI
 Kb   = min(dni ./ dniE, 1);                            % anisotropy index (beam transmittance, Hay-Davies)
 Rb   = cosAOI ./ max(sz, cosd(85));

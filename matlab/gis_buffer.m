@@ -10,7 +10,7 @@ dx = Gd.res * 111320 * cosd(mean(Gd.lat));  dy = Gd.res * 110574;
 n = ceil(dist_m / min(dx, dy));
 sq = ones(3); cr = [0 1 0; 1 1 1; 0 1 0];
 for k = 1:n
-    if mod(k, 2); K = sq; else; K = cr; end
+    if mod(k, 2); K = sq; else, K = cr; end
     B = conv2(double(B), K, 'same') > 0;
 end
 end

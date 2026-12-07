@@ -26,7 +26,7 @@ if ~exist(f, 'file')
             end
         end
         if ~ok
-            fprintf('    NLR file server still down after %.0f min; trying again in 10 min (%s)\n', toc(t0)/60, datestr(now, 'HH:MM'));
+            fprintf('    NLR file server still down after %.0f min; trying again in 10 min (%s)\n', toc(t0)/60, char(datetime('now', 'Format', 'HH:mm')));
             pause(600);
         end
     end
@@ -46,7 +46,7 @@ end
 body = lines(2:end); body = body(~cellfun(@isempty, strtrim(body)));
 nc = numel(hdr);
 fmt = repmat({'%s'}, 1, nc);
-Cc = textscan(strjoin(body, sprintf('\n')), strjoin(fmt, ''), 'Delimiter', ',');
+Cc = textscan(strjoin(body, newline), strjoin(fmt, ''), 'Delimiter', ',');
 lon = str2double(Cc{iLon}); lat = str2double(Cc{iLat});
 ws = str2double(Cc{iWS}); cf = str2double(Cc{iCF});
 iPC = col('power_?curve');

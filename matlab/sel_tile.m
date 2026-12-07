@@ -106,7 +106,7 @@ core = code(ri, ci);
 end
 
 % ---------------------------------------------------------------------
-function code = prune_small(code, C, P, G, ri, ci)
+function code = prune_small(code, C, P, G, ~, ~)
 % Land whose whole project area (buildable land with gaps up to 2 x P.bridge_m
 % bridged, as in sel_patches) is smaller than the smallest possible wind farm can
 % never become a candidate, so it is marked 'patch too small' now and the heavier
@@ -144,5 +144,5 @@ end
 end
 
 function s = char_(x)
-if ischar(x); s = x; elseif isempty(x); s = ''; else; s = num2str(x); end
+if ischar(x); s = x; elseif isempty(x); s = ''; else, s = num2str(x); end
 end

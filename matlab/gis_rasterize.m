@@ -14,7 +14,7 @@ function M = gis_rasterize(F, Gd, valueOut)
 %   its first vertex.
 
 labelMode = nargin >= 3;
-if labelMode; M = zeros(numel(Gd.lat), numel(Gd.lon)); else; M = false(numel(Gd.lat), numel(Gd.lon)); end
+if labelMode; M = zeros(numel(Gd.lat), numel(Gd.lon)); else, M = false(numel(Gd.lat), numel(Gd.lon)); end
 lon0 = Gd.lon(1); res = Gd.res; nc = numel(Gd.lon);
 for i = 1:numel(F)
     if ~strcmp(F(i).type, 'Polygon'); continue; end
@@ -40,7 +40,7 @@ for i = 1:numel(F)
             c1 = max(1, ceil((x(p)   - lon0)/res + 1 - 1e-9));
             c2 = min(nc, floor((x(p+1) - lon0)/res + 1 + 1e-9));
             if c2 >= c1
-                if labelMode; M(r, c1:c2) = valueOut(i); else; M(r, c1:c2) = true; end
+                if labelMode; M(r, c1:c2) = valueOut(i); else, M(r, c1:c2) = true; end
                 hit = true;
             end
         end
@@ -48,7 +48,7 @@ for i = 1:numel(F)
     if ~hit
         [~, c0] = min(abs(Gd.lon - E(1,1)));  [~, r0] = min(abs(Gd.lat - E(1,2)));
         if abs(Gd.lon(c0) - E(1,1)) <= res && abs(Gd.lat(r0) - E(1,2)) <= res
-            if labelMode; M(r0, c0) = valueOut(i); else; M(r0, c0) = true; end
+            if labelMode; M(r0, c0) = valueOut(i); else, M(r0, c0) = true; end
         end
     end
 end

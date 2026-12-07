@@ -27,10 +27,10 @@
 
 clc; close all;
 % figures in light theme (newer MATLAB defaults to the desktop's dark theme, which makes labels pale in saved PNGs)
-try; s_ = settings; s_.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light'; catch; end
-try; set(groot, 'defaultFigureColor', 'w', 'defaultAxesColor', 'w', 'defaultAxesXColor', 'k', 'defaultAxesYColor', 'k', ...
+try, s_ = settings; s_.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light'; catch, end
+try, set(groot, 'defaultFigureColor', 'w', 'defaultAxesColor', 'w', 'defaultAxesXColor', 'k', 'defaultAxesYColor', 'k', ...
     'defaultAxesZColor', 'k', 'defaultTextColor', 'k', 'defaultLegendTextColor', 'k', 'defaultLegendColor', 'w', ...
-    'defaultColorbarColor', 'k', 'defaultAxesGridColor', [0.15 0.15 0.15]); catch; end
+    'defaultColorbarColor', 'k', 'defaultAxesGridColor', [0.15 0.15 0.15]); catch, end
 
 %% ======================= SETTINGS =======================
 if exist('my_keys.m', 'file'); my_keys; end          % keys are read from my_keys.m
@@ -255,7 +255,7 @@ for r0 = 1:nT:numel(Gf.lat)
             tilesDone = tilesDone + 1;
             bbT = [Gf.lon(cc(1)) - Gf.res/2, Gf.lat(rr(end)) - Gf.res/2, Gf.lon(cc(end)) + Gf.res/2, Gf.lat(rr(1)) + Gf.res/2];
             tt = tic;
-            fprintf('  tile %d (lon %.2f, lat %.2f) - %s\n', tilesN, bbT(1), bbT(2), datestr(now, 'HH:MM'));
+            fprintf('  tile %d (lon %.2f, lat %.2f) - %s\n', tilesN, bbT(1), bbT(2), char(datetime('now', 'Format', 'HH:mm')));
             core = sel_tile(tilesN, bbT, core, P, Lyr, Gg, gateCode);
             ca = (Gf.res*111.32*cosd(bbT(2)))*(Gf.res*110.57);
             cnt = accumarray(double(core(:)) + 1, 1, [numel(names) 1]) * ca;
@@ -383,7 +383,7 @@ pickF = 1;
 for i = 2:nC
     if numel(pickF) >= P.nFinal; break; end
     d = hypot(([cand(pickF).lon] - cand(i).lon)*111.32*cosd(cand(i).lat), ([cand(pickF).lat] - cand(i).lat)*110.57);
-    if all(d >= P.finalistSepKm); pickF(end+1) = i; end %#ok<AGROW>
+    if all(d >= P.finalistSepKm); pickF(end+1) = i; end %#ok<SAGROW>
 end
 fin = cand(pickF); nF = numel(fin);
 % every finalist is judged on all 8 WIND Toolkit years (2007-2014), not one year,
@@ -457,10 +457,10 @@ for fig = 1:3
     for a = 1:numel(steps)
         axes(axs{a}); hold on; %#ok<LAXES>
         base_map(BM, okBM, P, Lyr);
-        if steps(a) == 1; show = pl.code == 0 | pl.code == C.tooSmall; else; show = pl.code == 0; end
+        if steps(a) == 1; show = pl.code == 0 | pl.code == C.tooSmall; else, show = pl.code == 0; end
         h = imagesc(pl.lon, pl.lat, pl.U); set(h, 'AlphaData', 0.9*double(show & isfinite(pl.U)));
-        try; colormap(turbo); catch; colormap(jet); end
-        caxis(cl); cb = colorbar; ylabel(cb, 'Mean wind speed at 100 m (m/s), WIND Toolkit 2007-2013');
+        try, colormap(turbo); catch, colormap(jet); end
+        clim(cl); cb = colorbar; ylabel(cb, 'Mean wind speed at 100 m (m/s), WIND Toolkit 2007-2013');
         if steps(a) == 1
             finish_map(P, sprintf('Wind on all land left after every exclusion and setback (%.0f km2)', potKm2));
         else
@@ -489,9 +489,9 @@ cmap = [0.13 0.70 0.20; 1.00 1.00 1.00; 0.55 0.35 0.20; 1.00 0.55 0.00; 0.85 0.1
         0.10 0.25 0.85; 0.55 0.85 0.95; 0.80 0.70 0.55; 0.25 0.25 0.25; 0.95 0.85 0.00; 0.50 0.50 0.50;
         0.72 0.72 0.72; 0.95 0.35 0.35; 0.45 0.00 0.00; 0.90 0.90 0.60; 1.00 0.00 1.00];
 h = imagesc(pl.lon, pl.lat, double(pl.code)); set(h, 'AlphaData', 0.8*double(pl.code ~= C.outsideNC));
-colormap(cmap); caxis([-0.5 numel(names)-0.5]);
+colormap(cmap); clim([-0.5 numel(names)-0.5]);
 cb = colorbar;
-try; set(cb, 'Ticks', 0:numel(names)-1, 'TickLabels', names); catch; set(cb, 'YTick', 0:numel(names)-1, 'YTickLabel', names); end
+try, set(cb, 'Ticks', 0:numel(names)-1, 'TickLabels', names); catch, set(cb, 'YTick', 0:numel(names)-1, 'YTickLabel', names); end
 finish_map(P, 'Exclusions, applied first (first reason that applies): 2 km gate, then 100 m tiles');
 saveas(f3, fullfile(P.outDir, 'map1_exclusions.png'));
 % remove map files saved under the earlier numbering, so the folder shows one consistent set
@@ -503,7 +503,7 @@ f4 = figure('Position', [40 40 1400 640], 'Color', 'w'); hold on;
 base_map(BM, okBM, P, Lyr);
 for k = 1:numel(txHV); plot(txHV(k).rings{1}(:,1), txHV(k).rings{1}(:,2), '-', 'Color', [0.15 0.15 0.15], 'LineWidth', 0.6); end
 scatter([cand.lon], [cand.lat], 30 + 3*[cand.area_km2], [cand.score], 'filled', 'MarkerEdgeColor', 'k');
-try; colormap(turbo); catch; colormap(jet); end
+try, colormap(turbo); catch, colormap(jet); end
 cb = colorbar; ylabel(cb, 'Weighted score (screening)');
 for i = 1:nF; text(fin(i).lon + 0.04, fin(i).lat + 0.04, sprintf('F%d', i), 'FontWeight', 'bold', 'BackgroundColor', 'w'); end
 plot(best.lon, best.lat, 'p', 'MarkerSize', 24, 'MarkerFaceColor', 'y', 'MarkerEdgeColor', 'k');
@@ -526,6 +526,6 @@ write_csv(fullfile(P.outDir, 'finalists.csv'), rmfield(fin, {'cellsXY', 'turbXY'
 fid = fopen(fullfile(P.outDir, 'exclusion_area_km2.csv'), 'w'); fprintf(fid, 'reason,area_km2\n');
 for c = 0:numel(names)-1; fprintf(fid, '%s,%.1f\n', names{c+1}, cellAf(code == c)); end
 fclose(fid);
-site = rmfield(best, 'cellsXY'); params = P; %#ok<NASGU>   % site.turbXY = turbine positions
+site = rmfield(best, 'cellsXY'); params = P;   % site.turbXY = turbine positions
 save(fullfile(P.outDir, 'final_site.mat'), 'site', 'params');
 fprintf('\n%s\n\nDone. Results in %s\n', passage, P.outDir);

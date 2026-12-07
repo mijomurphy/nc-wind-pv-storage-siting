@@ -45,7 +45,7 @@ E.annualizedCost = pvCost / sum(disc(2:end));               % $/yr equivalent
 E.npv = sum(cf.*disc);
 E.irr = irr_(cf);
 cum = cumsum(cf); k = find(cum >= 0, 1);
-if isempty(k); E.payback = NaN; else; E.payback = k - 1; end
+if isempty(k); E.payback = NaN; else, E.payback = k - 1; end
 E.cf = cf;
 end
 

@@ -25,7 +25,7 @@ body = strrep(body, 'N/A', 'NaN');
 nc = numel(cols);
 M = sscanf(strjoin(strrep(body, ',', ' '), ' '), '%f');
 M = reshape(M, nc, []).';
-D.dn = datenum(M(:,1), M(:,2), M(:,3), M(:,4), M(:,5), 0);
+D.dn = datenum(M(:,1), M(:,2), M(:,3), M(:,4), M(:,5), 0); %#ok<DATNM> % serial dates used throughout
 D.X  = M(:, 6:end);
 
 % WIND Toolkit files sometimes carry N/A for a whole height (e.g. 120 m in some

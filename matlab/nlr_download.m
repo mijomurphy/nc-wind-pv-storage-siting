@@ -55,7 +55,7 @@ for attempt = 1:4
         pause(5*attempt);
     end
 end
-if isempty(txt) || isempty(strfind(txt, 'Year'))
+if isempty(txt) || ~contains(txt, 'Year')
     error('Download failed for %s at (%g, %g) %d. Server said:\n%s', kind, lat, lon, yr, ...
           txt(1:min(end,500)));
 end

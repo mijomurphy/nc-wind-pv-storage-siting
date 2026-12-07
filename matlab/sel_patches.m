@@ -21,7 +21,7 @@ function [cand, tooSmall, stats] = sel_patches(viable, Gf, U, P)
 cellArow = (Gf.res*111.32*cosd(Gf.lat(:))) * (Gf.res*110.57);        % km2 per cell, by row
 closed = gis_buffer(viable, P.bridge_m, Gf);                           % dilate ...
 closed = ~gis_buffer(~closed, P.bridge_m, Gf) | viable;                % ... then erode (closing)
-[L, n] = gis_label(closed);
+[L, ~] = gis_label(closed);
 ug = linspace(max(0.5, min(U(viable))-0.01), max(U(viable))+0.01, 80);
 cg = v150_cf_est(ug, P.hub, P.curve, P.weibullK, P.shearAlpha, P.lossWind);
 sepKm = P.minSpacingD*P.rotor/1000;
@@ -75,6 +75,6 @@ for p = 1:numel(edges)-1
     s.turbXY = [lon(use) lat(use)];
     sub = round(linspace(1, numel(b), min(3000, numel(b))));
     s.cellsXY = [lon(sub) lat(sub)];
-    if isempty(cand); cand = s; else; cand(end+1) = s; end %#ok<AGROW>
+    if isempty(cand); cand = s; else, cand(end+1) = s; end %#ok<AGROW>
 end
 end

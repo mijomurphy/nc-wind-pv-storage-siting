@@ -76,7 +76,7 @@ for a = 1:numel(waits)
     for u = 1:numel(urls)
         try
             websave(fname, urls{u}, weboptions('Timeout', 300));
-            [I, map] = imread(fname);              % fails if the server sent an error page
+            [I, ~] = imread(fname);                % fails if the server sent an error page
             if size(I,1) == H && size(I,2) == W; return; end
         catch err
             fprintf('    NLCD source %d, round %d failed: %s\n', u, a, err.message);

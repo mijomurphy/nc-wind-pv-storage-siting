@@ -80,7 +80,7 @@ for i = 1:numel(el)
     xy = [[g.lon].' [g.lat].'];
     tags = struct(); if isfield(w, 'tags') && isstruct(w.tags); tags = w.tags; end
     tags.osm_id = double(w.id);
-    if size(xy,1) > 3 && all(xy(1,:) == xy(end,:)); t = 'Polygon'; else; t = 'Line'; end
+    if size(xy,1) > 3 && all(xy(1,:) == xy(end,:)); t = 'Polygon'; else, t = 'Line'; end
     F(end+1) = struct('rings', {{xy}}, 'type', t, 'props', tags); %#ok<AGROW>
 end
 end

@@ -46,5 +46,5 @@ error('Could not read %s after %d tries (%s)', url, numel(waits), msg);
 end
 
 function v = num(x)
-if ischar(x); v = str2double(x); elseif isempty(x); v = NaN; else; v = double(x); end
+if ischar(x); v = str2double(x); elseif isempty(x); v = NaN; else, v = double(x); end
 end
