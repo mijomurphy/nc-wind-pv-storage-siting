@@ -1,6 +1,6 @@
 # Wind, PV and storage siting for a 14 MW data center in North Carolina
 
-AEEE 5250 Wind and Solar Energy Systems, UNC Charlotte, Fall 2026 - Michael Murphy
+AEEE 5250 Analysis of Renewable Energy Systems, UNC Charlotte, Fall 2026 - Michael Murphy
 
 This repository holds the complete MATLAB processing behind the revised midterm report and the final project report:
 statewide site selection with real geospatial data, wind-resource and energy analysis, economics, and the
@@ -18,6 +18,7 @@ wind + PV + battery storage study.
 | `results_wetland0/` | Site selection repeated with wetlands excluded but no buffer (comparison case). |
 | `results_analysis/` | Wind resource, energy, economics and storage analysis for the selected site (`summary.txt` lists every result). |
 | `run_all_log.txt` | Complete log of the run that produced these results. |
+| `drawings/` | Single-line diagrams: editable draw.io sources (`.drawio`) with PDF and PNG exports. |
 | `docs/` | Interactive map and project page (GitHub Pages). |
 | `reports/` | Report PDFs. |
 
