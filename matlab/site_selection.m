@@ -26,6 +26,7 @@
 % Everything downloaded is cached in .\data; an interrupted run resumes.
 
 clc; close all;
+clear P B   % start from fresh parameter structures (scripts share the workspace with earlier runs)
 % figures in light theme (newer MATLAB defaults to the desktop's dark theme, which makes labels pale in saved PNGs)
 try, s_ = settings; s_.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light'; catch, end
 try, set(groot, 'defaultFigureColor', 'w', 'defaultAxesColor', 'w', 'defaultAxesXColor', 'k', 'defaultAxesYColor', 'k', ...

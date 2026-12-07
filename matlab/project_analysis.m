@@ -198,7 +198,7 @@ say('Monthly deficit (MWh): %s\n', sprintf('%.0f ', monthDef));
 say('DECISION A: wind alone cannot run the data center off-grid: it meets %.0f%% of the load hour by hour. ', 100*selfUse/P.annualLoad);
 say('The shortfalls are multi-day calm spells (up to %.1f days), not just nightly dips.\n', runMax/24);
 f = figure('Color', 'w', 'Position', [50 50 1200 650]);
-wk = {datenum(P.year,1,8), datenum(P.year,7,8)}; %#ok<DATNM> % serial dates match the time axis ttl = {'Winter week', 'Summer week'};
+wk = {datenum(P.year,1,8), datenum(P.year,7,8)}; ttl = {'Winter week', 'Summer week'}; %#ok<DATNM> % serial dates match the time axis
 for k = 1:2
     subplot(2,1,k); m = tL >= wk{k} & tL < wk{k} + 7;
     area(tL(m), wind(m), 'FaceColor', [0.5 0.7 1]); hold on; plot(tL(m), L(m), 'r', 'LineWidth', 1.5);

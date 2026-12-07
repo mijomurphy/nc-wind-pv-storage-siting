@@ -61,8 +61,8 @@ f = figure('Color', 'w', 'Position', [60 60 1300 1000]); hold on;
 if okBM; image([bb(1) bb(3)], [bb(4) bb(2)], BM); end
 A = zeros([size(buildable) 3]); A(:,:,2) = 1;                       % buildable land: green
 h = image(lon, lat, A); set(h, 'AlphaData', 0.35*double(buildable & ~pv));
-B = zeros([size(pv) 3]); B(:,:,1) = 1; B(:,:,2) = 0.85;              % PV blocks: yellow
-h2 = image(lon, lat, B); set(h2, 'AlphaData', 0.85*double(pv));
+pvRGB = zeros([size(pv) 3]); pvRGB(:,:,1) = 1; pvRGB(:,:,2) = 0.85;              % PV blocks: yellow
+h2 = image(lon, lat, pvRGB); set(h2, 'AlphaData', 0.85*double(pv));
 % protected land outlines (PAD-US)
 try
     Q = load(fullfile(P.gisDir, 'padus.mat')); Fp = Q.F;

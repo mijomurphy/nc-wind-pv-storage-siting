@@ -3,6 +3,7 @@
 % A log of everything printed is saved to run_all_log.txt.
 % Design case: 305 m wetland buffer (results/, results_analysis/).
 % Comparison: wetlands only, no buffer (results_wetland0/; its analysis in results_wetland0_analysis/).
+clearvars; close all;   % fresh workspace, so nothing left over from an earlier session can interfere
 diary('run_all_log.txt'); diary on;
 t0 = tic;
 fprintf('Started %s\n', char(datetime('now')));
