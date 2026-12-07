@@ -1,0 +1,116 @@
+
+===== MIDTERM PHASE 2: WIND RESOURCE =====
+Mean speed by height (m/s): 80m 6.69  100m 7.09  120m 7.42  140m 7.68  160m 7.91  200m 8.26  
+Shear exponent (power law fit 80-200 m): 0.230
+Hub 105 m: mean 7.17 m/s, Weibull k = 2.37, c = 8.08 m/s (MLE), mean air density 1.211 kg/m3
+IEC 61400-1 class by annual mean at hub: Class III (Vave limit 7.5/8.5/10 m/s); V150-4.2 is IEC IIIB
+Turbulence intensity: not in hourly WIND Toolkit data; IEC category B (Iref 0.14) assumed, consistent with the V150 rating
+
+===== MIDTERM PHASE 3: TURBINE, HUB HEIGHT AND LAYOUT =====
+Hub (m) | net CF | turbines for 122,640 MWh/yr | break-even extra tower cost per turbine vs 105 m
+  105   |  43.3% |  8 | $0.00 M
+  123   |  45.6% |  8 | $0.00 M
+  145   |  47.5% |  8 | $0.00 M
+  155   |  48.2% |  7 | $1.18 M
+  166   |  48.9% |  7 | $1.18 M
+Design: 8 x Vestas V150-4.2 = 33.6 MW at 105 m hub (tip 180 m)
+Layout footprint 7.2 km2 (patch available 20.9 km2)
+
+===== MIDTERM PHASE 4: ANNUAL ENERGY AND GRID BACKUP =====
+Gross AEP 141454 MWh, net AEP 127309 MWh (2009), net CF 43.3%
+2007-2014: P50 124796 MWh, P90 (1-yr) 118010 MWh; lowest year 2014 (115855 MWh = 94% of load)
+Annual energy vs load: 104% (design year)
+Hand check: AEP = N x 8760 x integral(f_Weibull(v) P(v) dv) x (1 - losses) = 8 x 8760 x 1977 kW x 0.90 = 124713 MWh (hourly simulation 127309 MWh, -2.0%)
+Grid connection: up to 14.0 MW import (whole load when calm); up to 16.2 MW export if surplus is sold
+
+===== MIDTERM PHASE 5: ECONOMICS, WIND ONLY =====
+CapEx $72.1 M (wind $66.1 M + interconnection $6.0 M), O&M $1.44 M/yr
+Hand LCOE = (CRF x CapEx + O&M) / AEP, CRF = r(1+r)^n/((1+r)^n-1) = 0.0858 (r = 7%, n = 25)
+          = (0.0858 x $72.1 M + $1.44 M) / 127309 MWh = $60.0/MWh
+(a) All energy valued at the grid price (annual matching, as in the midterm): LCOE $60.0/MWh, NPV $26.3 M, IRR 10.8%
+(b) Only energy used hour by hour (66% of load), surplus unpaid: LCOE $94.7/MWh delivered, NPV $-16.0 M, IRR 4.4%
+Grid power: $77.7/MWh -> $9.53 M/yr for the full load
+
+===== FINAL PART A: CAN THE WIND FARM DO IT ALONE? =====
+Deficit 42061 MWh (34% of load) in 4583 hours; surplus 46730 MWh
+Longest deficit run 86 h (3.6 days); largest energy missing in one run 884 MWh
+Deficit runs: 463 total; 116 longer than 12 h, 11 longer than 48 h, 0 longer than 96 h
+Monthly deficit (MWh): 3515 2001 2724 2254 2751 5063 4638 5601 3915 3537 3308 2754 
+DECISION A: wind alone cannot run the data center off-grid: it meets 66% of the load hour by hour. The shortfalls are multi-day calm spells (up to 3.6 days), not just nightly dips.
+
+===== FINAL PART B: IS PV NEEDED, AND HOW BIG? =====
+1 MWac PV (1.34 MWdc), single-axis tracker: 2140 MWh/yr (CF 24.4%); fixed 25 deg: 1808 MWh/yr
+Cell-temperature loss: 3.2% of annual energy (cells reach 62 C); clipping 3 MWh/MWac
+Check against PVWatts (same site, 1.34 DC/AC, 14% losses, 1-axis): enter 35.6435, -76.6815 at pvwatts.nlr.gov
+PV size (MWac) -> share of load met without storage: 0:65.7% 20:81.3% 40:83.5% 60:84.3% 80:84.8% 100:85.1% 120:85.3% 140:85.5% 160:85.6% 180:85.8% 200:85.9% 
+38% of the wind deficit falls at night, when PV produces nothing: PV alone cannot close the gap; the curve flattens
+Land: 6.5 acres per MWac (tracking); PV can sit among the turbines on the 20.9 km2 (5163 acres) site
+
+===== FINAL PART C: IS STORAGE NEEDED, AND HOW BIG? =====
+One night at full load needs 168 MWh; the worst calm spell needs 884 MWh (5 nights)
+Battery (14 MW) energy -> share of load met with wind only: 0 MWh:65.7% 14 MWh:68.4% 28 MWh:70.1% 56 MWh:72.7% 112 MWh:76.3% 224 MWh:80.2% 448 MWh:83.9% 896 MWh:87.0% 1792 MWh:88.8% 3584 MWh:90.0% 7168 MWh:92.4% 
+Share of days the battery reaches full charge: 80% 74% 67% 53% 43% 33% 23% 18% 14% 9% 
+Power at 448 MWh: 7 MW:79.1% 14 MW:83.9% 21 MW:84.1% 28 MW:84.1% 
+
+===== FINAL PART D: WIND + PV + STORAGE =====
+Share of load met (%), rows PV MWac [0 10 20 30 40 50 60 70 80 90 100 125 150 200], columns battery MWh [0 28 56 84 112 168 224 336 448 672 896 1344 1792 2688 3584 5376 7168 10752 14336]:
+     0 |  65.70 70.05 72.68 74.72 76.30 78.61 80.23 82.39 83.91 85.78 87.05 88.30 88.75 89.36 89.96 91.18 92.39 94.81 95.63
+    10 |  76.25 80.31 82.49 84.15 85.53 87.60 89.05 90.96 92.23 94.03 95.26 96.40 96.70 97.31 97.92 99.13100.00100.00100.00
+    20 |  81.34 85.96 88.29 90.01 91.26 93.02 94.32 96.00 97.13 98.79 99.67100.00100.00100.00100.00100.00100.00100.00100.00
+    30 |  82.72 87.53 90.34 92.38 93.81 95.66 96.84 98.12 98.88 99.64 99.96100.00100.00100.00100.00100.00100.00100.00100.00
+    40 |  83.48 88.28 91.21 93.36 94.91 96.85 97.85 98.86 99.30 99.90100.00100.00100.00100.00100.00100.00100.00100.00100.00
+    50 |  83.96 88.77 91.73 93.90 95.46 97.40 98.31 99.09 99.47 99.95100.00100.00100.00100.00100.00100.00100.00100.00100.00
+    60 |  84.31 89.10 92.07 94.24 95.82 97.74 98.61 99.22 99.59 99.98100.00100.00100.00100.00100.00100.00100.00100.00100.00
+    70 |  84.58 89.35 92.32 94.48 96.07 97.98 98.80 99.34 99.68100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00
+    80 |  84.79 89.53 92.51 94.68 96.27 98.14 98.92 99.44 99.74100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00
+    90 |  84.96 89.68 92.66 94.84 96.43 98.29 99.04 99.53 99.79100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00
+   100 |  85.10 89.80 92.79 94.98 96.56 98.41 99.13 99.60 99.84100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00
+   125 |  85.38 90.04 93.04 95.23 96.81 98.61 99.30 99.70 99.93100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00
+   150 |  85.58 90.20 93.21 95.40 96.95 98.73 99.41 99.77 99.99100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00
+   200 |  85.86 90.42 93.41 95.61 97.16 98.91 99.54 99.86100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00100.00
+  cheapest design for >= 80.0%: PV 20 MWac + battery 0 MWh -> 81.34% met, total $12.53 M/yr
+  cheapest design for >= 85.0%: PV 20 MWac + battery 28 MWh -> 85.96% met, total $13.72 M/yr
+  cheapest design for >= 90.0%: PV 20 MWac + battery 84 MWh -> 90.01% met, total $15.10 M/yr
+  cheapest design for >= 95.0%: PV 30 MWac + battery 168 MWh -> 95.66% met, total $18.78 M/yr
+  cheapest design for >= 97.0%: PV 50 MWac + battery 168 MWh -> 97.40% met, total $21.73 M/yr
+  cheapest design for >= 99.0%: PV 50 MWac + battery 336 MWh -> 99.09% met, total $26.89 M/yr
+  cheapest design for >= 99.5%: PV 60 MWac + battery 448 MWh -> 99.59% met, total $31.95 M/yr
+  cheapest design for >= 99.9%: PV 50 MWac + battery 672 MWh -> 99.95% met, total $37.45 M/yr
+  cheapest design for >= 100.0%: PV 70 MWac + battery 672 MWh -> 100.00% met, total $40.56 M/yr
+DECISION D: 100% off-grid needs PV 70 MWac + 672 MWh battery (smallest-cost combination tested).
+Recommended (cheapest >= 99%): PV 50 MWac + 14 MW / 336 MWh: grid 1119 MWh in 123 h; curtailed 109525 MWh (47% of generation)
+Grid hours by month: 49 0 31 0 0 0 0 16 0 1 26 0 ; mean hub wind in those hours 4.1 m/s vs 7.2 overall
+
+===== FINAL PART E: ECONOMICS =====
+Grid only: $9.53 M/yr (77.7 $/MWh)
+  wind only PV   0 MW,     0 MWh: met 65.70%, CapEx $72 M, LCOE $95/MWh delivered, all-in $89/MWh of load, NPV $-16 M, IRR 4.4%
+  >=90.0%   PV  20 MW,    84 MWh: met 90.01%, CapEx $129 M, LCOE $128/MWh delivered, all-in $123/MWh of load, NPV $-65 M, IRR 0.2%
+  >=95.0%   PV  30 MW,   168 MWh: met 95.66%, CapEx $165 M, LCOE $157/MWh delivered, all-in $153/MWh of load, NPV $-108 M, IRR -2.7%
+  >=99.0%   PV  50 MW,   336 MWh: met 99.09%, CapEx $236 M, LCOE $221/MWh delivered, all-in $219/MWh of load, NPV $-202 M, IRR -8.5%
+  >=100.0%  PV  70 MW,   672 MWh: met 100.00%, CapEx $348 M, LCOE $331/MWh delivered, all-in $331/MWh of load, NPV $-362 M, IRR -21.3%
+
+===== PART G: COST VS SHARE OF LOAD MET =====
+target | PV MWac | battery MWh | $M/yr | marginal $ per extra MWh served
+   80.0% |  20 |     0 | 12.53 | NaN
+   85.0% |  20 |    28 | 13.72 | 193
+   90.0% |  20 |    84 | 15.10 | 226
+   92.0% |  30 |    84 | 16.43 | 543
+   94.0% |  40 |   112 | 18.64 | 899
+   96.0% |  40 |   168 | 20.23 | 647
+   97.0% |  50 |   168 | 21.73 | 1229
+   98.0% |  50 |   224 | 23.42 | 1375
+   99.0% |  50 |   336 | 26.89 | 2832
+   99.5% |  60 |   448 | 31.95 | 8247
+   99.9% |  50 |   672 | 37.45 | 11212
+  100.0% |  70 |   672 | 40.56 | 25377
+Worst calm spell starts 23-Nov-2009 18:30:00 (local) and lasts 86 h: this single event sets the storage size at the top of the curve
+
+Designs re-run with each year of wind and solar data (same year for both):
+  2007: PV 50/336 MWh -> 99.87%   PV 70/672 MWh -> 100.00%   
+  2008: PV 50/336 MWh -> 99.66%   PV 70/672 MWh -> 100.00%   
+  2009: PV 50/336 MWh -> 99.09%   PV 70/672 MWh -> 100.00%   
+  2010: PV 50/336 MWh -> 99.66%   PV 70/672 MWh -> 99.98%   
+  2011: PV 50/336 MWh -> 99.39%   PV 70/672 MWh -> 99.91%   
+  2012: PV 50/336 MWh -> 98.95%   PV 70/672 MWh -> 100.00%   
+  2013: PV 50/336 MWh -> 99.09%   PV 70/672 MWh -> 99.96%   
+  2014: PV 50/336 MWh -> 98.94%   PV 70/672 MWh -> 100.00%   

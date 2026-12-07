@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind, PV and storage siting for a 14 MW data center in North Carolina</title>
+<style>
+ body { font-family: Arial, Helvetica, sans-serif; max-width: 980px; margin: 0 auto; padding: 24px; color: #222; line-height: 1.5; }
+ h1 { font-size: 24px; margin-bottom: 4px; } h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+ .sub { color: #555; margin-top: 0; } figure { margin: 16px 0 24px; } figure img { width: 100%; border: 1px solid #ddd; }
+ figcaption { font-size: 13px; color: #444; margin-top: 4px; } a.btn { display: inline-block; background: #1f2d3d; color: #fff; padding: 8px 14px; border-radius: 4px; text-decoration: none; margin-right: 8px; }
+ table { border-collapse: collapse; font-size: 14px; } td, th { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Wind farm siting for a 14 MW data center in North Carolina</h1>
+<p class="sub">AEEE 5250 Wind and Solar Energy Systems, UNC Charlotte, Fall 2026 &middot; Michael Murphy</p>
+<p><a class="btn" href="map.html">Open the interactive map</a><a class="btn" href="https://github.com/mijomurphy/nc-wind-pv-storage-siting">MATLAB code and results (repository)</a></p>
+<h2>Summary</h2>
+<table>
+<tr><th>Load</th><td>10 MW IT &times; PUE 1.4 = 14 MW continuous, 122,640 MWh/yr</td></tr>
+<tr><th>Screening</th><td>Statewide exclusion masks (2 km legal gate, then 100 m physical and setback masks), wind evaluated only on the land left, contiguous-area test, weighted ranking of candidates</td></tr>
+<tr><th>Selected site</th><td>Beaufort County, 35.6435 N, 76.6815 W; 8 &times; Vestas V150-4.2 MW (33.6 MW) at 105 m hub; net capacity factor 42.4% (2007&ndash;2014)</td></tr>
+<tr><th>Comparison case</th><td>Wetlands excluded without NREL's 305 m buffer: Tyrrell County, 35.9585 N, 76.1935 W</td></tr>
+</table>
+<h2>Static maps</h2>
+<figure><img src="figures/map1_exclusions.jpg" alt="Exclusion map"><figcaption>Exclusions, applied first (first reason that applies): 2 km legal gate, then 100 m tiles.</figcaption></figure>
+<figure><img src="figures/map2-3_wind_narrowing_with_passage.jpg" alt="Wind on potential land and contiguous project areas"><figcaption>Wind on all land left after the exclusions (upper), and only the project areas where the turbines fit (lower).</figcaption></figure>
+<figure><img src="figures/map4_candidates.jpg" alt="Candidates and finalists"><figcaption>Candidate project areas, transmission lines of 115 kV and above, finalists and the selected site.</figcaption></figure>
+<figure><img src="figures/fig5_finalist_scores.jpg" alt="Finalist scores"><figcaption>Weighted scores of the finalists with 8 years of hourly WIND Toolkit data.</figcaption></figure>
+<figure><img src="figures/fig6_selected_site_by_year.jpg" alt="Capacity factor by year"><figcaption>Selected site: net capacity factor of the V150-4.2 at 105 m hub, by year.</figcaption></figure>
+<h2>Data sources</h2>
+<p>NLR (formerly NREL) WIND Toolkit and NSRDB; USGS PAD-US, NLCD 2021 and 3DEP; NC Natural Heritage Program; USFWS critical habitat; FAA airports, special use airspace and military training routes; FEMA NFHL; USA Structures; U.S. Census TIGER; OpenStreetMap; USDA NASS. Map imagery &copy; Esri. Map library: Leaflet (BSD-2).</p>
+</body>
+</html>

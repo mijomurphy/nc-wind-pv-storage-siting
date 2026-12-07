@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive siting map - 14 MW data center wind farm, North Carolina</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+  html, body { margin: 0; height: 100%; font-family: Arial, Helvetica, sans-serif; }
+  #map { position: absolute; top: 46px; bottom: 0; left: 0; right: 0; }
+  header { height: 46px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: #1f2d3d; color: #fff; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header a { color: #cfe3ff; font-size: 13px; }
+  .panel { background: rgba(255,255,255,0.95); padding: 8px 10px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.35); font-size: 12px; line-height: 1.35; max-height: 60vh; overflow: auto; }
+  .panel h4 { margin: 0 0 6px; font-size: 13px; }
+  .sw { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 1px solid #555; }
+  .bar { height: 10px; width: 180px; background: linear-gradient(to right,#30123b,#4686fb,#1be5b5,#a4fc3c,#fbb938,#e4460a,#7a0403); border: 1px solid #555; }
+  .popup td { padding: 1px 6px 1px 0; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wind farm siting for a 14 MW data center in North Carolina - interactive map</h1>
+  <a href="index.html">Project page</a>
+</header>
+<div id="map"></div>
+<script src="lib/leaflet.js"></script>
+<script>
+const map = L.map('map', { preferCanvas: true }).setView([35.45, -79.6], 7);
+const imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 18, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }).addTo(map);
+const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' });
+const fmt = (x, d) => Number(x).toFixed(d);
+const money = x => '$' + (Number(x)/1e6).toFixed(2) + ' M/yr';
+function table(rows) { return '<table class="popup">' + rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('') + '</table>'; }
+function candPopup(c, title) {
+  return `<b>${title}</b><br>` + table([
+    ['County', c.county], ['Location', `${fmt(c.lat,4)} N, ${fmt(-c.lon,4)} W`],
+    ['Mean wind, 100 m', fmt(c.U100,2) + ' m/s'], ['Net capacity factor', fmt(100*c.cf,1) + ' %'],
+    ['V150-4.2 turbines for 122,640 MWh/yr', c.N], ['Project area / needed', fmt(c.area_km2,1) + ' / ' + fmt(c.req_km2,1) + ' km&sup2;'],
+    ['Distance to &ge;115 kV line', fmt(c.gridKm,1) + ' km'], ['Farmland value', '$' + Math.round(c.landValue) + '/acre'],
+    ['Total annual cost', money(c.annCost)], ['Weighted score', fmt(c.score,3)]]);
+}
+Promise.all([fetch('layers/meta.json').then(r => r.json()), fetch('layers/sites.json').then(r => r.json())]).then(([meta, S]) => {
+  const B = meta.bounds;
+  const excl = L.imageOverlay('layers/exclusions_305.png', B, { opacity: 0.75 });
+  const wind305 = L.imageOverlay('layers/wind_viable_wetland305.png', B, { opacity: 1 }).addTo(map);
+  const wind0 = L.imageOverlay('layers/wind_viable_wetland0.png', B, { opacity: 1 });
+  const nc = L.polyline(S.nc, { color: '#000', weight: 1.5 }).addTo(map);
+  const cand305 = L.layerGroup(S.c305.map(c => L.circleMarker([c.lat, c.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#1565c0', fillOpacity: 0.9 })
+      .bindPopup(candPopup(c, `Candidate ${c.rank} (design case, 305 m wetland buffer)`)))).addTo(map);
+  const fin305 = L.layerGroup(S.f305.map(c => L.circleMarker([c.lat, c.lon], { radius: 10, color: '#ffeb3b', weight: 3, fill: false })
+      .bindPopup(candPopup(c, `Finalist ${c.rank} (8-year hourly data, 2007-2014)`)))).addTo(map);
+  const sel = S.sel305;
+  const turb305 = L.layerGroup([
+    ...sel.turbines.map((t, i) => L.circleMarker(t, { radius: 5, color: '#000', weight: 1, fillColor: '#fff', fillOpacity: 1 }).bindTooltip('Turbine position ' + (i+1) + ' (screening layout)')),
+    L.marker([sel.lat, sel.lon]).bindPopup(`<b>Selected site</b><br>${sel.county}, ${fmt(sel.lat,4)} N, ${fmt(-sel.lon,4)} W<br>${sel.N} x Vestas V150-4.2 (33.6 MW), 105 m hub<br>Net capacity factor ${fmt(100*sel.cf,1)} % (2007-2014 mean)`)
+  ]).addTo(map);
+  const cand0 = L.layerGroup(S.c0.map(c => L.circleMarker([c.lat, c.lon], { radius: 5, color: '#fff', weight: 1, fillColor: '#8e24aa', fillOpacity: 0.85 })
+      .bindPopup(candPopup(c, `Comparison candidate ${c.rank} (wetlands only, no buffer)`))));
+  const s0 = S.sel0;
+  const turb0 = L.layerGroup([L.marker([s0.lat, s0.lon]).bindPopup(`<b>Comparison case selection (no wetland buffer)</b><br>${s0.county}, ${fmt(s0.lat,4)} N, ${fmt(-s0.lon,4)} W<br>${s0.N} turbines, net CF ${fmt(100*s0.cf,1)} %`),
+      ...s0.turbines.map(t => L.circleMarker(t, { radius: 4, color: '#000', weight: 1, fillColor: '#e1bee7', fillOpacity: 1 }))]);
+  const earlier = L.layerGroup([
+    L.circleMarker([36.2100, -76.4421], { radius: 8, color: '#d32f2f', weight: 3, fill: false }).bindPopup('<b>Original midterm Site B</b><br>Excluded: inside protected land'),
+    L.circleMarker([36.04918, -78.17938], { radius: 8, color: '#d32f2f', weight: 3, fill: false }).bindPopup('<b>Earlier Site C (Franklin Co.)</b><br>Excluded: inside a road setback')]).addTo(map);
+  L.control.layers({ 'Satellite imagery': imagery, 'Streets': streets }, {
+    'Exclusions (first reason that applies)': excl,
+    'Wind on all potential land (design case)': wind305,
+    'Candidate project areas (design case)': cand305,
+    'Finalists': fin305,
+    'Selected site and turbine positions': turb305,
+    'Comparison: wind on potential land, no wetland buffer': wind0,
+    'Comparison: candidates, no wetland buffer': cand0,
+    'Comparison: selected site, no wetland buffer': turb0,
+    'Earlier Sites B and C': earlier,
+    'North Carolina boundary': nc }, { collapsed: false }).addTo(map);
+  const leg = L.control({ position: 'bottomleft' });
+  leg.onAdd = () => {
+    const d = L.DomUtil.create('div', 'panel');
+    d.innerHTML = `<h4>Mean wind speed at 100 m</h4><div class="bar"></div><div style="display:flex;justify-content:space-between;width:180px"><span>${meta.wind_range[0]} m/s</span><span>${meta.wind_range[1]} m/s</span></div>
+      <h4 style="margin-top:8px">Exclusions (when that layer is on)</h4>` + meta.legend.map(l => `<div><span class="sw" style="background:${l.color}"></span>${l.name}</div>`).join('') +
+      `<div style="margin-top:6px"><span class="sw" style="background:#1565c0;border-radius:6px"></span>candidate &nbsp; <span class="sw" style="border:3px solid #ffeb3b;border-radius:6px"></span>finalist</div>`;
+    L.DomEvent.disableScrollPropagation(d); return d; };
+  leg.addTo(map);
+});
+</script>
+</body>
+</html>
